@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+    id_cama: <input type="text" name="id_cama">
+    id_quarto: <input type="text" name="id_quarto">
+    id_carac <input type="text" name="id_carac">
+    cama codigo de indentificação: <input type="text" name="cod_cama">
+    status <select name="status" id="status">
+        <option value="">ocupado</option>
+        <option value="">desocupado</option>
+    </select>
+
+    <input type="submit" value="enviar" onclick="enviarCama()">
+    </form>
+</body>
+
+<script>
+
+    function enviarCama() {
+
+        let idcama = document.getElementById("id_cama").value;
+        let idquarto = document.getElementById("id_quarto").value;
+        let idcarac = document.getElementById("id_carac").value;
+        let cod_cama = document.getElementById("cod_cama").value;
+        let status = document.getElementById("status").value;
+        
+        let xhr = new XMLHttpRequest();
+
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                if (xhr.responseText.trim() == "sucesso") {
+                    window.location.href = "lista_perguntas.php";
+                } else {
+                    alert(xhr.responseText);
+                }
+            }
+        };
+
+        let url = "inserir_cama.php?id_cama=" + encodeURIComponent(idcama) +
+            "&id_quarto=" + encodeURIComponent(idquarto) +
+            "&id_carac=" + encodeURIComponent(idcarac) +
+            "&status=" + encodeURIComponent(status);
+
+        xhr.open("GET", url, true);
+        xhr.send();
+
+    }
+
+</script>
+
+</html>
+</html>
