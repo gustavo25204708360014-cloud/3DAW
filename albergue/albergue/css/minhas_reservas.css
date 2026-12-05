@@ -1,0 +1,441 @@
+/* Reset e Variáveis */
+:root {
+    --primary: #e67e22;
+    --primary-dark: #d35400;
+    --dark: #1a1a1a;
+    --gray: #666;
+    --light-gray: #f8f9fa;
+    --border: #eee;
+    --radius: 16px;
+    --shadow: 0 10px 40px rgba(0,0,0,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--light-gray);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* =========================================
+   HEADER SÓLIDO
+   ========================================= */
+.header-solid {
+    background: #fff;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--dark);
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--dark);
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+
+/* =========================================
+   LAYOUT DASHBOARD
+   ========================================= */
+.dashboard-container {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* =========================================
+   SIDEBAR (Idêntica ao Perfil)
+   ========================================= */
+.sidebar {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    padding: 30px;
+    position: sticky;
+    top: 100px;
+}
+
+.user-summary {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+.avatar-large {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: #fff;
+    margin: 0 auto 15px;
+    box-shadow: 0 8px 20px rgba(230, 126, 34, 0.3);
+}
+
+.user-summary h2 { font-size: 18px; margin-bottom: 5px; }
+.user-summary p { font-size: 13px; color: var(--gray); word-break: break-all; }
+
+.sidebar-menu { display: flex; flex-direction: column; gap: 5px; }
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray);
+    transition: all 0.3s;
+}
+
+.menu-item i { font-size: 16px; width: 20px; text-align: center; }
+.menu-item:hover { background: var(--light-gray); color: var(--dark); }
+
+.menu-item.active {
+    background: rgba(230, 126, 34, 0.1);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.menu-item.logout { color: #e74c3c; margin-top: 10px; }
+.menu-item.logout:hover { background: #ffebee; }
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+   ========================================= */
+.content-area { min-width: 0; }
+
+.content-header {
+    margin-bottom: 30px;
+}
+
+.content-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.content-header .subtitle {
+    color: var(--gray);
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+/* Alertas */
+.alert {
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+.alert-sucesso { background: #d4edda; color: #155724; }
+.alert-erro { background: #f8d7da; color: #721c24; }
+
+/* =========================================
+   LISTA DE RESERVAS (CARDS HORIZONTAIS)
+   ========================================= */
+.reservas-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.reserva-card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    display: flex;
+    overflow: hidden;
+    border-left: 6px solid #ccc; /* Cor padrão */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.reserva-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Cores da borda baseadas no status */
+.reserva-card.status-confirmada { border-left-color: #27ae60; }
+.reserva-card.status-pendente { border-left-color: #f39c12; }
+.reserva-card.status-cancelada { border-left-color: #e74c3c; }
+.reserva-card.status-concluida { border-left-color: #3498db; }
+
+.reserva-img {
+    width: 220px;
+    min-height: 180px;
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+.reserva-info {
+    padding: 25px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.reserva-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.reserva-topo h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+/* Badge de Status */
+.status-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-transform: uppercase;
+}
+
+.status-confirmada .status-badge { background: #e8f5e9; color: #27ae60; }
+.status-pendente .status-badge { background: #fff3e0; color: #f39c12; }
+.status-cancelada .status-badge { background: #ffebee; color: #e74c3c; }
+.status-concluida .status-badge { background: #e3f2fd; color: #3498db; }
+
+/* Detalhes (Datas e Valor) */
+.reserva-detalhes {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border);
+}
+
+.detalhe-item { display: flex; flex-direction: column; gap: 5px; }
+
+.detalhe-label {
+    font-size: 12px;
+    color: var(--gray);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.detalhe-valor {
+    font-size: 15px;
+    color: var(--dark);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.detalhe-valor i { color: var(--primary); }
+
+.detalhe-valor.preco {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* Ações do Card */
+.reserva-acoes {
+    text-align: right;
+}
+
+.btn-cancelar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.btn-cancelar:hover {
+    background: #e74c3c;
+    color: white;
+}
+
+.text-muted {
+    font-size: 13px;
+    color: #999;
+    font-style: italic;
+}
+
+/* =========================================
+   ESTADO VAZIO (SEM RESERVAS)
+   ========================================= */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.empty-state i {
+    font-size: 60px;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.empty-state h2 {
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover { background: var(--primary-dark); }
+
+/* =========================================
+   FOOTER
+   ========================================= */
+footer {
+    background: #0a0a0a;
+    color: #fff;
+    padding: 80px 5% 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-top: 80px;
+}
+
+.footer-col h3 { font-size: 16px; margin-bottom: 20px; }
+.footer-col p, .footer-col a {
+    display: block;
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 12px;
+    transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--primary); }
+
+.footer-social { display: flex; gap: 15px; margin-top: 20px; }
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    color: #fff;
+}
+.footer-social a:hover { background: var(--primary); }
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+@media (max-width: 992px) {
+    .dashboard-container { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    
+    .user-summary {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 20px;
+        padding-bottom: 20px;
+    }
+    
+    .avatar-large { width: 70px; height: 70px; font-size: 28px; margin: 0; }
+    .sidebar-menu { flex-direction: row; flex-wrap: wrap; }
+}
+
+@media (max-width: 768px) {
+    .reserva-card {
+        flex-direction: column; /* Empilha imagem em cima */
+    }
+    
+    .reserva-img {
+        width: 100%;
+        height: 180px;
+    }
+    
+    .reserva-detalhes {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .reserva-topo { flex-direction: column; gap: 10px; }
+    .reserva-acoes { text-align: left; margin-top: 15px; }
+    .nav-links { display: none; }
+}
