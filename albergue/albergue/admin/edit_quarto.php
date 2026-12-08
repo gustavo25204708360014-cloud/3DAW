@@ -104,11 +104,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             exit;
         }
 
-        // Mantém os valores digitados caso haja erro
-        $quarto['identificacao'] = $identificacao;
-        $quarto['andar'] = $andar;
-        $quarto['descricao'] = $descricao;
-        $quarto['valor_diaria'] = $valor_diaria;
     }
 }
 
