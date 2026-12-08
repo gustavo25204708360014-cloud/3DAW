@@ -5,9 +5,7 @@ include "../conexao.php";
 
 $mensagem = "";
 
-// Busca os níveis de usuário
-$sql_niveis = "SELECT * FROM niveis_usuario ORDER BY id_nivel";
-$resultado_niveis = mysqli_query($conexao, $sql_niveis);
+
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
