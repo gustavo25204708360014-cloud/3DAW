@@ -1,46 +1,38 @@
+
 <?php
 session_start();
 include "conexao.php";
 
 $erro = "";
 
-// Verifica se o formulário foi enviado
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $email = $_POST['email']; 
+    $email = $_POST['email'];
     $senha = $_POST['senha'];
 
-    // Segurança: Prepared Statement contra SQL Injection
-    $stmt = $conexao->prepare("SELECT * FROM usuarios WHERE email = ?");
-    $stmt->bind_param("s", $email);
-    $stmt->execute();
-    $resultado = $stmt->get_result();
+    $sql = "SELECT * FROM usuarios WHERE email = '$email'";
+    $resultado = mysqli_query($conexao, $sql);
 
-        // Verifica a senha criptografada
+    if (mysqli_num_rows($resultado) > 0) {
+        $usuario = mysqli_fetch_assoc($resultado);
+
         if (password_verify($senha, $usuario['senha'])) {
-            
-            // Login com sucesso
             $_SESSION['id_usuario'] = $usuario['id_usuario'];
             $_SESSION['id_nivel'] = $usuario['id_nivel'];
             $_SESSION['nome'] = $usuario['nome'];
 
-            // Redirecionamento por nível
             if ($usuario['id_nivel'] == 1) {
                 header("Location: admin/index.php");
             } else {
                 header("Location: minhas_reservas.php");
             }
             exit;
-            
-        } else {
-            $erro = "E-mail ou senha incorretos.";
         }
-    } else {
-        // Medida de segurança: mesma mensagem para e-mail não encontrado
-        $erro = "E-mail ou senha incorretos.";
     }
-    $stmt->close();
+
+    $erro = "E-mail ou senha incorretos.";
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="pt-BR">
