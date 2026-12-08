@@ -6,7 +6,7 @@ $erro = "";
 
 // Verifica se o formulário foi enviado
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $email = trim($_POST['email']);
+    $email = $_POST['email']; 
     $senha = $_POST['senha'];
 
     // Segurança: Prepared Statement contra SQL Injection
