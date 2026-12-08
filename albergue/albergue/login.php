@@ -15,15 +15,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt->execute();
     $resultado = $stmt->get_result();
 
-    if ($resultado->num_rows > 0) {
-        $usuario = $resultado->fetch_assoc();
-
-        // Verifica se a conta está ativa
-        if ($usuario['conta_ativa'] == 0) {
-            $erro = "Sua conta está desativada. Entre em contato com o suporte.";
-        } 
         // Verifica a senha criptografada
-        elseif (password_verify($senha, $usuario['senha'])) {
+        if (password_verify($senha, $usuario['senha'])) {
             
             // Login com sucesso
             $_SESSION['id_usuario'] = $usuario['id_usuario'];
